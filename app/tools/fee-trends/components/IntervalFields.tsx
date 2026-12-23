@@ -10,7 +10,7 @@ interface Props {
 export function IntervalFields({ intervalFrom, intervalTo, onFromChange, onToChange }: Props) {
   return (
     <fieldset className="grid gap-3 sm:grid-cols-2">
-      <legend className="sr-only">{copy.intervalHelp}</legend>
+      <legend className="sr-only">{copy.intervalFromLabel}</legend>
       <div className="space-y-1">
         <label htmlFor="fee-trends-interval-from" className="block text-sm font-bold text-[#4e5c73]">
           {copy.intervalFromLabel}

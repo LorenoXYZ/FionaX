@@ -13,8 +13,8 @@ export function PercentileTrendsView({ trends, missing }: Props) {
       <h3 id="fee-trends-heading" className="text-lg font-black text-[#172033]">
         {copy.trendsHeading}
       </h3>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
+      <div className="max-w-full overflow-x-auto">
+        <table className="w-max min-w-full text-left text-sm">
           <caption className="mb-2 text-left text-xs text-[#68758a]">{copy.trendsCaption}</caption>
           <thead>
             <tr>
@@ -46,9 +46,9 @@ export function PercentileTrendsView({ trends, missing }: Props) {
               <tr key={`${trend.series}-${trend.percentile}`}>
                 <td className="px-2 py-2">{formatSeriesLabel(trend.series)}</td>
                 <td className="px-2 py-2">{trend.percentile}</td>
-                <td className="px-2 py-2">{formatFee(trend.startValue)}</td>
-                <td className="px-2 py-2">{formatFee(trend.endValue)}</td>
-                <td className="px-2 py-2">{formatAbsoluteChange(trend.absoluteChange)}</td>
+                <td className="whitespace-nowrap px-2 py-2">{formatFee(trend.startValue)}</td>
+                <td className="whitespace-nowrap px-2 py-2">{formatFee(trend.endValue)}</td>
+                <td className="whitespace-nowrap px-2 py-2">{formatAbsoluteChange(trend.absoluteChange)}</td>
                 <td className="px-2 py-2">{trend.missingCount}</td>
                 <td className="px-2 py-2">
                   {formatTrendNote(trend)}
@@ -72,7 +72,7 @@ export function PercentileTrendsView({ trends, missing }: Props) {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#4e5c73]">
             {missing.map((item) => (
               <li key={`${item.series}-${item.percentile}-${item.sourceIndex}`}>
-                {formatSeriesLabel(item.series)} {item.percentile} missing on ledger {item.lastLedger}.{" "}
+                {formatSeriesLabel(item.series)} {item.percentile} {copy.missingOnLedger} {item.lastLedger}.{" "}
                 <a className="underline" href={`#${item.anchorId}`}>
                   {copy.linkSource}
                 </a>

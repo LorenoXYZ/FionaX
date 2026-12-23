@@ -47,7 +47,7 @@ export function FeeTrendsForm({
           id="fee-trends-json"
           value={value}
           onChange={(event) => onValueChange(event.target.value)}
-          aria-describedby="fee-trends-json-help fee-trends-json-error"
+          aria-describedby={error ? "fee-trends-json-help fee-trends-json-error" : "fee-trends-json-help"}
           aria-invalid={error ? "true" : "false"}
           spellCheck={false}
           autoComplete="off"
@@ -61,11 +61,7 @@ export function FeeTrendsForm({
           <p id="fee-trends-json-error" className="text-sm text-red-700">
             {error}
           </p>
-        ) : (
-          <p id="fee-trends-json-error" className="sr-only">
-            {copy.inputHelp}
-          </p>
-        )}
+        ) : null}
       </div>
       <IntervalFields
         intervalFrom={intervalFrom}

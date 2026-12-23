@@ -25,7 +25,7 @@ export function FeeTrendsPanel() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-3 sm:px-0">
+    <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6 px-3 sm:px-0">
       <a href="#fee-trends-results" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4">
         {copy.skipToResults}
       </a>
@@ -65,7 +65,7 @@ export function FeeTrendsPanel() {
           </p>
         ) : null}
         {state.status === "error" ? (
-          <div>
+          <div role="alert">
             <StatusMessage type="error" title={copy.errorTitle} description={`${copy.errors[state.error.code]} ${state.error.message}`} />
             {state.error.refs && state.error.refs.length > 0 ? (
               <p className="mt-2 text-sm text-[#9f342d]">

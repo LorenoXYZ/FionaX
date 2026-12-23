@@ -13,8 +13,8 @@ export function FeeSamplesView({ samples, exclusions }: Props) {
       <h3 id="fee-samples-heading" className="text-lg font-black text-[#172033]">
         {copy.samplesHeading}
       </h3>
-      <div className="overflow-x-auto">
-        <table className="min-w-full text-left text-sm">
+      <div className="max-w-full overflow-x-auto">
+        <table className="w-max min-w-full text-left text-sm">
           <caption className="mb-2 text-left text-xs text-[#68758a]">{copy.samplesCaption}</caption>
           <thead>
             <tr>
@@ -25,10 +25,10 @@ export function FeeSamplesView({ samples, exclusions }: Props) {
                 {copy.columnObserved}
               </th>
               <th scope="col" className="px-2 py-2">
-                {copy.chargedSeries} p50
+                {copy.columnChargedP50}
               </th>
               <th scope="col" className="px-2 py-2">
-                {copy.maxFeeSeries} p50
+                {copy.columnMaxP50}
               </th>
             </tr>
           </thead>
@@ -37,8 +37,8 @@ export function FeeSamplesView({ samples, exclusions }: Props) {
               <tr key={sample.anchorId} id={sample.anchorId} tabIndex={-1}>
                 <td className="px-2 py-2 font-mono">{sample.lastLedger}</td>
                 <td className="px-2 py-2">{sample.observedAt}</td>
-                <td className="px-2 py-2">{formatFee(sample.feeCharged?.percentiles.p50 ?? null)}</td>
-                <td className="px-2 py-2">{formatFee(sample.maxFee?.percentiles.p50 ?? null)}</td>
+                <td className="whitespace-nowrap px-2 py-2">{formatFee(sample.feeCharged?.percentiles.p50 ?? null)}</td>
+                <td className="whitespace-nowrap px-2 py-2">{formatFee(sample.maxFee?.percentiles.p50 ?? null)}</td>
               </tr>
             ))}
           </tbody>
