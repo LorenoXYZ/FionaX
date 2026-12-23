@@ -1,0 +1,9 @@
+export type RpcId = string | number;
+export type ToolErrorCode = "invalid_input" | "too_large" | "sensitive_input";
+export type ToolError = { code: ToolErrorCode; message: string };
+export type RawInput = { requests: string; responses: string };
+export type RpcRow = { row: string; id?: RpcId | null; method?: string; outcome?: "success" | "error"; hasResult?: boolean };
+export type ParsedInput = { requests: RpcRow[]; responses: RpcRow[] };
+export type Finding = { kind: "success" | "error" | "unresolved" | "duplicate" | "uncorrelated" | "notification"; request?: RpcRow; response?: RpcRow; note: string };
+export type MethodSummary = { method: string; success: number; error: number; unresolved: number; duplicate: number };
+export type MatchResult = { summaries: MethodSummary[]; findings: Finding[]; notifications: number; uncorrelated: number; duplicateIds: number; state: "empty" | "incomplete" | "complete"; requests: RpcRow[]; responses: RpcRow[] };
