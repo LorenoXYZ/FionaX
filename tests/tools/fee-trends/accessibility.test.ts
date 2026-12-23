@@ -49,6 +49,8 @@ describe("fee trends accessibility", () => {
     expect(html).toContain("<details");
     expect(html).toContain("<table");
     expect(html).toContain("<caption");
+    expect(html).toContain('tabindex="0"');
+    expect(html).toContain(copy.trendsScrollLabel);
     expect(html).toContain('href="#fee-sample-0"');
   });
 

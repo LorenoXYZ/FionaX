@@ -13,9 +13,10 @@ export function FeeSamplesView({ samples, exclusions }: Props) {
       <h3 id="fee-samples-heading" className="text-lg font-black text-[#172033]">
         {copy.samplesHeading}
       </h3>
-      <div className="max-w-full overflow-x-auto">
+      <p className="text-xs text-[#68758a]">{copy.samplesCaption}</p>
+      <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={copy.samplesScrollLabel}>
         <table className="w-max min-w-full text-left text-sm">
-          <caption className="mb-2 text-left text-xs text-[#68758a]">{copy.samplesCaption}</caption>
+          <caption className="sr-only">{copy.samplesCaption}</caption>
           <thead>
             <tr>
               <th scope="col" className="px-2 py-2">

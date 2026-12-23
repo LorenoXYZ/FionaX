@@ -13,9 +13,10 @@ export function PercentileTrendsView({ trends, missing }: Props) {
       <h3 id="fee-trends-heading" className="text-lg font-black text-[#172033]">
         {copy.trendsHeading}
       </h3>
-      <div className="max-w-full overflow-x-auto">
+      <p className="text-xs text-[#68758a]">{copy.trendsCaption}</p>
+      <div className="max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label={copy.trendsScrollLabel}>
         <table className="w-max min-w-full text-left text-sm">
-          <caption className="mb-2 text-left text-xs text-[#68758a]">{copy.trendsCaption}</caption>
+          <caption className="sr-only">{copy.trendsCaption}</caption>
           <thead>
             <tr>
               <th scope="col" className="px-2 py-2">
@@ -67,7 +68,7 @@ export function PercentileTrendsView({ trends, missing }: Props) {
         </table>
       </div>
       {missing.length > 0 ? (
-        <details>
+        <details open>
           <summary className="cursor-pointer text-sm font-bold text-[#172033]">{copy.missingHeading}</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[#4e5c73]">
             {missing.map((item) => (
