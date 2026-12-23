@@ -19,6 +19,7 @@ export const copy = {
   inputLabel: "Dated fee_stats JSON",
   inputHelp:
     "Offline only. Fees are integer stroops. Dates are ISO-8601. Interval bounds are optional ISO dates or ledger numbers. Maximum 100 snapshots and 256,000 characters.",
+  intervalLegend: "Selected interval",
   intervalFromLabel: "Interval start (ISO date or ledger)",
   intervalToLabel: "Interval end (ISO date or ledger)",
   intervalHelp: "Leave both blank to use every snapshot. Use dates or ledgers, not a mix.",
